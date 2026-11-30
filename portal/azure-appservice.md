@@ -29,6 +29,9 @@ If you signed up for the RCL SSL Portal with a Personal Microsoft account (MSA),
 
 - [Sign-In Accounts for RCL SSL Portal](../authorization/sign-in-accounts)
 
+{: .warning }
+When signing in with a Work or School account, Multi Factor Authentication (MFA) must be used. If MFA is not used, you will get a MFA error when you try to create a certificate.
+
 ## Set Access Control
 
 To create certificates for Azure App service, the Azure organizational account that you use to login to the RCL SSL Portal must :

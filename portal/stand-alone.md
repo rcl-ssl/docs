@@ -70,7 +70,7 @@ To validate your domain with the HTTP challenge, you will be required to place a
 
 - In your hosted website, you will need to create a folder named: **.well-known/acme-challenge** (note the dot at the start) in the root of your website.
 
-- Add a extension-less file with the file name identified in the HTTP Validation page. To this file, add the file content identified in the **HTTP Validation Page**.
+- Add a extension-less file with the file name identified in the HTTP Validation page (``tokenName``). To this file, add the file content identified in the **HTTP Validation Page** (``tokenValue``).
 
 **Note:** - In Windows, you must remove the extension on the validation file. It should not contain a .txt or other file name extension.
 

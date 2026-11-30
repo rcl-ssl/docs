@@ -6,7 +6,7 @@ nav_order: 2
 ---
 
 # Configure the RCL SSL AutoRenew Function App
-**V8.0**
+**V10.0**
 
 In this section, you will configure the [RCL SSL AutoRenew Function](../autorenew/autorenew.md) app.
 
@@ -21,6 +21,10 @@ A Microsoft Entra application must be registered to obtain permission to access 
 Access control must be set for the application to access resources in a user's Azure Subscription (Key Vault, DNS Zone, App Services, etc.). Please refer to the following link for instructions:
 
 - [Setting Access Control for the Application](../authorization/access-control-app)
+
+If you are storing certificates in Azure Key vault, you will need to :
+
+- [Set Access Control for Key Vault](../authorization/access-control-app.md#access-control-for-key-vault)
 
 ## Get the Application Credentials 
 
@@ -67,19 +71,19 @@ Update the following entries with the credentials from the Microsoft Entra appli
 
 - You can add a single certificate by its name, or multiple certificates separated by semi-colons (;)
 
-Example single certificate
+Example single-domain certificate
 
 ```bash
 Certificate:CertificatesToRenew      acme.com
 ```
 
-Example single SAN certificate
+Example multiple-domain SAN certificate
 
 ```bash
 Certificate:CertificatesToRenew      acme.com,*.acme.com
 ```
 
-Example multiple certificates
+Example of certificates (1 SAN certificate and 2 single-domain certificates)
 
 ```bash
 Certificate:CertificatesToRenew     acme.com,*.acme.com;contoso.com;fabricam.com

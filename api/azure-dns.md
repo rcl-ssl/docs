@@ -6,7 +6,7 @@ nav_order: 5
 ---
 
 # Azure DNS Certificate
-**V8.0**
+**V10.0**
 
 In this section, you will learn how to create a [Certificate using an Azure DNS Zone](../portal/azure-dns.md) (including [SAN](../portal/azure-dns-san.md)) with the [RCL SSL API](./api.md).
 
@@ -39,62 +39,14 @@ To make a request to the API, you must use your subscription. You can obtain the
 
 To access resources in your Azure account (eg. DNS Zone, Subscription, etc) , you must get an Azure Access Token.
 
-Register a [Microsoft Entra ID Application ](../authorization/aad-application.md) and obtain the following credentials from the application :
-
-```bash
-- Client ID (Application ID)
-- Tenant ID (Directory ID)
-- Client Secret
-```
-
-Set [Access Control](../authorization/access-control-app.md) for your application to access your Azure Subscription that contains
-your Azure resources (eg. DNS Zone, etc)
-
-To obtain an access token, send a **POST** request to the Microsoft endpoint :
-
-```bash
-https://login.microsoftonline.com/{your-tenantid}/oauth2/token
-```
-
-Include your credentials in the body of your request as x-www-form-urlencoded
-
-```bash
-client_id={your-client-id}&resource=https://management.core.windows.net&client_secret={your-client-secret}&grant_type=client_credentials
-```
-
-### Example Request
-
-```bash
-POST /547599-bc546-6574-hgf5-rtb-57ls8548hr/oauth2/token HTTP/1.1
-Host: login.microsoftonline.com
-Content-Type: application/x-www-form-urlencoded
-
-client_id=gjj5ng9-64yhd-laogr-yt45-bjfhatrn45&resource=https://management.core.windows.net&client_secret=djfFrD~7tyHFDSmf_jdfvepgn_hhdbrgr3uHSvd&grant_type=client_credentials
-
-```
-
-### Example Response
-
-```json
-{
-    "token_type": "Bearer",
-    "expires_in": "3599",
-    "ext_expires_in": "3599",
-    "expires_on": "1733332372",
-    "not_before": "1733328472",
-    "resource": "00000002-0000-0000-c000-000000000000",
-    "access_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Inp4ZWcyV09OcFRrd041R21lWWN1VGR0QzZKMCIsImtpZCI6Inp4ZWcyV09OcFRrd041R21lWWN1VGR0QzZKMCJ9.eyJhdWQiOiIwMDAwMDAwMi0wMDAwLTAwMDAtYzAwMC0wMDAwMDAwMDAwMDAiLCJpc3MiOiJodHRwczo"
-}
-```
-
-You can now obtain the access token from the 'access_token' property in the response.
+Follow the instructions in [Access Token for Azure Integrated Certificates](./authorization.md#access-token-for-azure-integrated-certificates)
 
 ## Create a Certificate
 
 To create a certificate using RCL SSL API, send a **POST** request to :
 
 ```bash
-/prod/v3/ssl/certificate/subscription/{your-subscription}/schedule/create
+/prod/v4/ssl/certificate/subscription/{your-subscription}/schedule/create
 ```
 
 Include a [Certificate object](./certificate-object.md) in the body of the request in jSON format. The following example shows the required fields for the object.
@@ -113,10 +65,26 @@ Include a [Certificate object](./certificate-object.md) in the body of the reque
     "dnsZoneResourceGroup": "shopeneurRG"
 }
 ```
+The ``certificateName`` is the domain you are requesting the certificate for eg: contoso.com or store.contoso.com , etc.
+
+The ``rootDomain`` must be the same as your ``Azure DNS Zone`` name.
+
+Example of a ``rootDomain``: If the ``certificateName`` is 'contoso.com' or 'www.contoso.com' or 'store.contoso.com' or '*.contoso.com', then the ``rootDomain`` for any one of these domains is 'contoso.com'.
+
+The ``challengeType`` must be ``dns``.
+
+The ``target`` must be ``Azure DNS``.
+
+The ``azureSubscriptionId`` relates to the subscription containing the Azure DNS Zone.
+
+The ``accessToken`` is obtained as described above.
+
+The ``dnsZoneResourceGroup`` is the Azure Resource Group Containing the Azure DNS Zone.
+
 ### Example Request
 
 ```bash
-POST /prod/v3/ssl/certificate/subscription/subscr-0000/schedule/create HTTP/1.1
+POST /prod/v4/ssl/certificate/subscription/subscr-0000/schedule/create HTTP/1.1
 Host: rclapi.azure-api.net
 Content-Type: application/json
 Authorization: Bearer resdfre-t435-dkjh-5re6
@@ -136,7 +104,36 @@ Content-Length: 1689
 }
 ```
 
-After you make the post request, a ```200 OK``` response will be returned. 
+### SAN Certificate
+
+For [SAN Certificates](../portal/stand-alone-san.md), the ``isSAN`` property must be set to ``true``.
+
+The certificate name must be a single domain, eg. `contoso.com`. It must not include commas or additional domains. The additional `*` wild card domain will be added automatically by the API.
+
+### Example Request SAN Certificate
+
+```bash
+POST /prod/v4/ssl/certificate/subscription/subscr-0000/order/create HTTP/1.1
+Host: rclapi.azure-api.net
+Content-Type: application/json
+Authorization: Bearer resdfre-t435-dkjh-5re6
+Content-Length: 229
+
+{
+    "certificateName" : "shopeneur.com",
+    "rootDomain" : "shopeneur.com",
+    "challengeType" : "dns",
+    "email" : "rcl@mail.com",
+    "password" : "password123",
+    "target": "Azure DNS",
+    "isSAN": true,
+    "azureSubscriptionId": "650085hg4-y6u4-875yh-63hs-hfhg73djgrnd",
+    "accessToken": "eyJ0eXAiOiJKV1QiLCJ....",
+    "dnsZoneResourceGroup": "shopeneurRG"
+}
+```
+
+After you make the post request, a ```200 OK``` response will be returned denoting that the certificate was scheduled for creation. 
 
 ### Example Response
 
@@ -148,15 +145,15 @@ Your certificate will be scheduled for creation at a later time.
 
 After a few minutes, you can access your new certificate using the [Get Certificate API](get-certificate.md)
 
-## Renew a Certificate about to Expire
+## Renew a Certificate about to Expire or has Expired
 
-To renew a certificate about to expire, send a **POST** request to :
+To renew a certificate about to expire or has expired, send a **POST** request to :
 
 ```bash
-/prod/v3/ssl/certificate/subscription/{your-subscription}/schedule/renew
+/prod/v4/ssl/certificate/subscription/{your-subscription}/schedule/renew
 ```
 
-Include a [Certificate object](./certificate-object.md) in the body of the request in jSON format. The following example shows the required fields for the object.
+Include a [Certificate object](./certificate-object.md) in the body of the request in JSON format. The following example shows the required fields for the object.
 
 ```json
 {
@@ -168,7 +165,7 @@ Include a [Certificate object](./certificate-object.md) in the body of the reque
 ### Sample Request
 
 ```bash
-POST /prod/v3/ssl/certificate/subscription/subscr-0000/schedule/renew HTTP/1.1
+POST /prod/v4/ssl/certificate/subscription/subscr-0000/schedule/renew HTTP/1.1
 Host: rclapi.azure-api.net
 Content-Type: application/json
 Authorization: Bearer resdfre-t435-dkjh-5re6
@@ -180,7 +177,28 @@ Content-Length: 1397
 }
 ```
 
-After you make the post request, a ```200 OK``` response will be returned. 
+After you make the post request, a ```200 OK``` response will be returned denoting that the certificate is scheduled for renewal. 
+
+### SAN Certificate
+
+For [SAN Certificates](../portal/stand-alone-san.md), the certificate name must be the full certificate name. For instance:
+
+- SAN DNS : contoso.com,*.contoso.com
+
+### Sample Request SAN Certificate
+
+```bash
+POST /prod/v4/ssl/certificate/subscription/subscr-0000/schedule/renew HTTP/1.1
+Host: rclapi.azure-api.net
+Content-Type: application/json
+Authorization: Bearer resdfre-t435-dkjh-5re6
+Content-Length: 1397
+
+{
+    "certificateName" : "shopeneur.com,*.shopeneur.com",
+    "accessToken": "eyJ0eXAiOiJK..."  
+}
+```
 
 ### Example Response
 
@@ -189,7 +207,7 @@ After you make the post request, a ```200 OK``` response will be returned.
 ```
 Your certificate will be scheduled for update at a later time. 
 
-After a few minutes, you can access your updated certificate using the [Get Certificate API](get-certificate.md) .
+After a few minutes, you can access your renewed certificate using the [Get Certificate API](get-certificate.md) .
 
 ## Error Handling
 
@@ -200,3 +218,7 @@ Errors in the API will be returned as plain text in the body of a response, usua
 ```bash
 Certificate name is not defined.
 ```
+
+### Certificate Creation or Renewal Errors
+
+When you schedule a certificate for creation or renewal, during the process errors will not be displayed. You will need to view errors in the [RCL SSL Portal](../portal/portal.md) in the ``Notifications`` section.

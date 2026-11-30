@@ -21,13 +21,16 @@ SAN certificates only allow a single domain. For instance, the two domains 'fabr
 {: .warning }
 Personal and Microsoft Accounts are not supported for Azure DNS SAN. Only Microsoft Entra ID (formerly AAD) organizational accounts (also known as ‘Work or School Accounts’) are supported.
 
-If you try to create a certificate with Azure DNS SAN with a MSA account you will get the following error.
+If you try to create a certificate with Azure DNS SAN with a MSA account you will get an error similar to this.
 
 ![image](../images/portal/arm-consent-error.PNG)
 
 If you signed up for the RCL SSL Portal with a Personal Microsoft account (MSA), please follow the instructions in the following link to associate an organization account to your subscription:
 
 - [Sign-In Accounts for RCL SSL Portal](../authorization/sign-in-accounts)
+
+{: .warning }
+When signing in with a Work or School account, Multi Factor Authentication (MFA) must be used. If MFA is not used, you will get a MFA error when you try to create a certificate.
 
 ## Set Access Control
 

@@ -6,7 +6,7 @@ nav_order: 3
 ---
 
 ## Testing the RCL SSL AutoRenew Function
-**V8.0**
+**V10.0**
 
 In this section, you will learn how to test the RCL SSL AutoRenew function. 
 
@@ -57,7 +57,7 @@ The 'Certificate-Schedule-Renewal-Automatic' function will run on a weekly basis
 
 Ensure you add the certificates you want to automatically renew in the Environmental variable when you [Configure](configure.md#add-the-environment-variables) the function.
 
-The function will run once a week and automatically renew the certificates 14 days before the expiration date.
+The function will run once a week and automatically renew the certificates approximately 20 days before the expiration date.
 
 
 

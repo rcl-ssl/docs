@@ -5,8 +5,8 @@ parent: Authorization
 nav_order: 4
 ---
 
-## Register a Microsoft Entra (formerly AAD) Application
-**V8.0**
+## Register a Microsoft Entra ID Application
+**V10.0**
 
 **Azure Authorization** is required for the following operations :
 
@@ -43,7 +43,7 @@ In this section, the following credentials will be obtained from the application
 
 ![install](../images/authorization_aad_app/aad_app.PNG)
 
-- In the 'Certificates & secrets', create a new client secret. You must remember to change the client secret when it expires. It is recommended that you use the maximum expiry period (24 months) for the secret.
+- In the 'Certificates & secrets', create a new client secret. You must remember to change the client secret when it expires. It is recommended that you use the maximum expiry period for the secret.
 
 ![install](../images/authorization_aad_app/aad_app2.PNG)
 

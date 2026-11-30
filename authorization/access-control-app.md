@@ -5,8 +5,8 @@ parent: Authorization
 nav_order: 5
 ---
 
-## Set Access Control for the Microsoft Entra ID (formerly AAD) application
-**V8.0**
+## Set Access Control for the Microsoft Entra ID application
+**V10.0**
 
 A user will need to provide **Access Control** to an [Application](./aad-application) for the application to manage the user's Azure Services (Key Vault, DNS Zone and App Services) in a Subscription.
 
@@ -16,20 +16,22 @@ A user will need to provide **Access Control** to an [Application](./aad-applica
 
 ![install](../images/authorization_access_control/add_role.PNG)
 
-- Click on the **Privileged administrator role** link
+- On the top of the page, click on the ``Add`` button and then ``Add role assignment``
+
+- In the ``Add role assignment`` page, click on the **Privileged administrator roles** link
 
 - Select the 'Contributor' role and click the 'Next' button
 
 ![install](../images/authorization_access_control/add_role2.PNG)
 
-- Assign access to : 'User, groups or service principal' and click the 'Select members' link
+- Assign access to : ``User, groups or service principal`` and click the ``Select members`` link
 
-- Search for the Microsoft Entra ID App that was registered and select it. (If you did not register an app previously, please follow the instruction in this link : [Registering an Application](../authorization/aad-application))
+- Search for the Microsoft Entra ID [Application](../authorization/aad-application) that was registered and select it. (If you did not register an app previously, please follow the instruction in this link : [Registering an Application](../authorization/aad-application))
 
 
 ![install](../images/authorization_access_control/add_role3.PNG)
 
-- Click the 'Review + assign' button 
+- Click the ``Review + assign`` button 
 
 ![install](../images/authorization_access_control/add_role4.png)
 
@@ -40,35 +42,31 @@ A user will need to provide **Access Control** to an [Application](./aad-applica
 {: .information }
 You must repeat these steps for each Azure Subscription to access Azure Resources.
 
-## Access Policies for Key Vault
+## Access Control for Key Vault
 
-If SSL/TLS certificates are being created for **Azure Key Vault**, you will need to set **Access policies** for the certificate in Key Vault. 
+If SSL/TLS certificates are to be stored in **Azure Key Vault**, you will need to create a role assignment in IAM. **They Key Vault must be set up for RBAC and not for Access Policies**. 
 
 {: .information }
-This step is not required, if SSL/TLS certificates are not being created for Key Vault.
+This step is not required, if SSL/TLS certificates are not being stored in Key Vault.
 
-- In your Azure Key Vault, click on the ‘Access policies’ link. Then click on ‘Create’.
+- In your Azure Key Vault, click on the ``Access Control (IAM)`` and then click on ``Role assignments``
 
 ![image](../images/portal/certificate-keyvault-access-policy-add.png)
 
-- Select all the permissions for the ‘Certificate Management Operations’ (select all). Ensure you include the **purge** permission.
+- Click the ``Add`` link at the top of the page and click on ``Add role assignment``
 
-- Select all the permissions for the ‘Secret Management Operations’ (select all). Ensure you include the **purge** permission.
+- Select ``Key Vault Administrator`` and click the ``Next`` button
 
 ![image](../images/portal/certificate-keyvault-access-policy-add2.png)
 
-- Click the 'Next' button when you are done
+- Assign access to : ``User, groups or service principal`` and click the ``Select members`` link
 
-- Select a service principal : search for the Microsoft Entra ID application you use created previously
+- Search for the Microsoft Entra ID [Application](../authorization/aad-application) that was registered and select it. (If you did not register an app previously, please follow the instruction in this link : [Registering an Application](../authorization/aad-application))
 
-![install](../images/authorization_access_control/key_vault3.PNG)
+![install](../images/authorization_access_control/add_role3.PNG)
 
-- Click the ‘Next’ button
-
-- Click the ‘Create’ button when you are done
-
-![image](../images/portal/certificate-keyvault-access-policy-sp2.png)
+- Click the ``Review + assign`` button 
 
 - The newly added access policy will be displayed
 
-![image](../images/portal/certificate-keyvault-access-policy-add.png)
+![image](../images/portal/certificate-keyvault-access-policy.png)

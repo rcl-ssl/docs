@@ -6,6 +6,6 @@ nav_order: 10
 ---
 
 # RCL SSL API
-**V8.0**
+**V10.0**
 
 The RCL SSL API is used to programmatically create and renew certificates created in the **RCL SSL Portal**. 

@@ -6,7 +6,7 @@ nav_order: 7
 ---
 
 # Azure App Service Certificate
-**V8.0**
+**V10.0**
 
 In this section, you will learn how to create and install a [Certificate in Azure App Service](../portal/azure-appservice.md) (including [SAN](../portal/azure-appservice-san.md)) using the [RCL SSL API](./api.md).
 
@@ -37,67 +37,21 @@ To make a request to the API, you must use your subscription. You can obtain the
 
 ## Getting an Azure Access Token
 
-To access resources in your Azure account (eg. Web App, Function App, Subscription, etc) , you must get an Azure Access Token.
+To access resources in your Azure account (eg. DNS Zone, Subscription, etc) , you must get an Azure Access Token.
 
-Register a [Microsoft Entra ID Application ](../authorization/aad-application.md) and obtain the following credentials from the application :
-
-```bash
-- Client ID (Application ID)
-- Tenant ID (Directory ID)
-- Client Secret
-```
-
-Set [Access Control](../authorization/access-control-app.md) for your application to access your Azure Subscription that contains your Azure resources (eg. Web App, Function App, etc)
-
-To obtain an access token, send a **POST** request to the Microsoft endpoint :
-
-```bash
-https://login.microsoftonline.com/{your-tenantid}/oauth2/token
-```
-
-Include your credentials in the body of your request as x-www-form-urlencoded
-
-```bash
-client_id={your-client-id}&resource=https://management.core.windows.net&client_secret={your-client-secret}&grant_type=client_credentials
-```
-
-### Example Request
-
-```bash
-POST /547599-bc546-6574-hgf5-rtb-57ls8548hr/oauth2/token HTTP/1.1
-Host: login.microsoftonline.com
-Content-Type: application/x-www-form-urlencoded
-
-client_id=gjj5ng9-64yhd-laogr-yt45-bjfhatrn45&resource=https://management.core.windows.net&client_secret=djfFrD~7tyHFDSmf_jdfvepgn_hhdbrgr3uHSvd&grant_type=client_credentials
-
-```
-### Example Response
-
-```json
-{
-    "token_type": "Bearer",
-    "expires_in": "3599",
-    "ext_expires_in": "3599",
-    "expires_on": "1733332372",
-    "not_before": "1733328472",
-    "resource": "00000002-0000-0000-c000-000000000000",
-    "access_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Inp4ZWcyV09OcFRrd041R21lWWN1VGR0QzZKMCIsImtpZCI6Inp4ZWcyV09OcFRrd041R21lWWN1VGR0QzZKMCJ9.eyJhdWQiOiIwMDAwMDAwMi0wMDAwLTAwMDAtYzAwMC0wMDAwMDAwMDAwMDAiLCJpc3MiOiJodHRwczo"
-}
-```
-
-You can now obtain the access token from the 'access_token' property in the response.
+Follow the instructions in [Access Token for Azure Integrated Certificates](./authorization.md#access-token-for-azure-integrated-certificates)
 
 ## Create a Certificate using the HTTP challenge
 
-Before you use the API, ensure you [Take the necessary Precautions in your App Service](../portal/azure-appservice.md#http-validation-precautions) of you are using the HTTP Challenge type. In addition, you should configured your [Custom Domain](../portal/azure-appservice.md#add-a-custom-domain-to-your-app-service) for your App Service.
+Before you use the API, ensure you [Take the necessary Precautions in your App Service](../portal/azure-appservice.md#http-validation-precautions) if you are using the HTTP Challenge type. In addition, you should have already configured your [Custom Domain](../portal/azure-appservice.md#add-a-custom-domain-to-your-app-service) for your App Service.
 
 To create a certificate using RCL SSL API, send a **POST** request to :
 
 ```bash
-/prod/v3/ssl/certificate/subscription/{your-subscription}/schedule/create
+/prod/v4/ssl/certificate/subscription/{your-subscription}/schedule/create
 ```
 
-Include a [Certificate object](./certificate-object.md) in the body of the request in jSON format. The following example shows the required fields for the object.
+Include a [Certificate object](./certificate-object.md) in the body of the request in JSON format. The following example shows the required fields for the object.
 
 ```json
 {
@@ -118,13 +72,39 @@ Include a [Certificate object](./certificate-object.md) in the body of the reque
 }
 ```
 
+The ``certificateName`` is the domain you are requesting the certificate for eg: contoso.com or store.contoso.com , etc.
+
+Example of a ``rootDomain``: If the ``certificateName`` is 'contoso.com' or 'www.contoso.com' or 'store.contoso.com' or '*.contoso.com', then the ``rootDomain`` for any one of these domains is 'contoso.com'.
+
+The ``challengeType`` must be ``http``.
+
+The ``target`` must be ``Azure App Service``.
+
+The ``azureSubscriptionId`` relates to the subscription containing the Azure App Service.
+
+The ``accessToken`` is obtained as described above.
+
+``azureAppServicePlanName`` is the name of the App Service Plan containing the App Service.
+
+``azureAppServicePlanResourceGroup`` is the Azure Resource Group containing the Azure App Service Plan
+
+``azureAppServiceResourceGroup`` is the Azure Resource Group containing the Azure App Service
+
+``azureAppServiceName`` is the name of the Azure App Service
+
+If the App Service is in a slot, provide the ``azureAppServiceSlotName`` otherwise you can omit this property
+
+For an App Service in a slot , the site name should be set to : sitename/slotname , eg. shopeneur/dev
+
+
+
 For an App Service in a slot , the site name should be set to : sitename/slotname , eg. shopeneur/dev 
 
 ### Example Request
 
 ```bash
 
-POST /prod/v3/ssl/certificate/subscription/subscr-0000/schedule/create HTTP/1.1
+POST /prod/v4/ssl/certificate/subscription/subscr-0000/schedule/create HTTP/1.1
 Host: rclapi.azure-api.net
 Content-Type: application/json
 Authorization: Bearer resdfre-t435-dkjh-5re6
@@ -161,16 +141,23 @@ Your certificate will be scheduled for creation at a later time.
 After a few minutes, you can access your new certificate using the [Get Certificate API](get-certificate.md) .
 You should check the App Service custom domain section to ensure the certificate was installed in the App Service.
 
-## Create a Certificate using the DNS challenge
+## SAN Certificate
 
-When you create a certificate for an App Service using the [DNS challenge](../portal/azure-appservice.md#create-a-ssltls-certificate-using-dns) , you must use your Azure DNS Zone to create the certificate.
+When you create a SAN certificate for an App Service which uses the [DNS challenge](../portal/azure-appservice.md#create-a-ssltls-certificate-using-dns) , you must use your Azure DNS Zone to create the certificate.
 
-You should can configured your [Custom Domain](../portal/azure-appservice.md#add-a-custom-domain-to-your-app-service) for your App Service.
+You should must configure your [Custom Domain](../portal/azure-appservice.md#add-a-custom-domain-to-your-app-service) for your App Service before hand.
+
+Two custom domains must be configured:
+
+- *.[your-requested-domain]
+- [your-requested-domain]
+
+When setting the TXT record for the asuid.* validation, you can ignore the error.
 
 To create a certificate using RCL SSL API, send a **POST** request to :
 
 ```bash
-/prod/v3/ssl/certificate/subscription/{your-subscription}/schedule/create
+/prod/v4/ssl/certificate/subscription/{your-subscription}/schedule/create
 ```
 
 Include a [Certificate object](./certificate-object.md) in the body of the request in jSON format. The following example shows the required fields for the object.
@@ -183,21 +170,23 @@ Include a [Certificate object](./certificate-object.md) in the body of the reque
     "email" : "rcl@mail.com",
     "password" : "password123",
     "target": "Azure App Service",
-    "isSAN": false,
+    "isSAN": true,
     "azureSubscriptionId": "650085hg4-y6u4-875yh-63hs-hfhg73djgrnd",
     "accessToken": "eyJ0eXAiOiJKV1QiLCJhbGciOiJS...",
     "dnsZoneResourceGroup": "shopeneurRG",
-    "azureAppServicePlanResourceGroup" : "webRG",
     "azureAppServicePlanName" : "standardAppPlan",
+    "azureAppServicePlanResourceGroup" : "webRG",
     "azureAppServiceResourceGroup" : "shopeneurRG",
     "azureAppServiceName": "shopeneur",
     "azureAppServiceSlotName" : ""
 }
 ```
 
-For an App Service in a slot , the site name should be set to : sitename/slotname , eg. shopeneur/dev
+The ``rootDomain`` must be the same as your ``Azure DNS Zone`` name
 
-### Example Request
+The ``challengeType`` must be ``dns``
+
+### Example Request SAN
 
 ```bash
 
@@ -214,12 +203,12 @@ Content-Length: 1965
     "email" : "rcl@mail.com",
     "password" : "password123",
     "target": "Azure App Service",
-    "isSAN": false,
+    "isSAN": true,
     "azureSubscriptionId": "650085hg4-y6u4-875yh-63hs-hfhg73djgrnd",
     "accessToken": "eyJ0eXAiOiJKV1QiLCJhbGci....",
     "dnsZoneResourceGroup": "shopeneurRG",
-    "azureAppServicePlanResourceGroup" : "webRG",
     "azureAppServicePlanName" : "standardAppPlan",
+    "azureAppServicePlanResourceGroup" : "webRG",
     "azureAppServiceResourceGroup" : "shopeneurRG",
     "azureAppServiceName": "shopeneur",
     "azureAppServiceSlotName" : ""
