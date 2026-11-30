@@ -40,6 +40,8 @@ Register a [Microsoft Entra ID Application ](../authorization/aad-application.md
 - Client Secret
 ```
 
+## Setting Access Control
+
 Set [Access Control](../authorization/access-control-app.md) for your application to access your Azure Subscription that contains
 your Azure resources (eg. DNS Zone, etc)
 
