@@ -6,11 +6,11 @@ nav_order: 2
 ---
 
 # Creating Stand Alone SSL/TLS Certificates
-**V8.0**
+**V10.0**
 
 In the RCL SSL Portal, you can create Stand Alone single-domain SSL/TLS certificates using HTTP and DNS challenges. Your domain can be hosted with any domain registrar.
 
-You will need to download and install the certificate in your web server. The following web servers are supported :
+After you create the SSL/TLS certificate in the RCL SSL Portal, you will need to download and install the certificate in your web server. The following web servers are supported :
 
 - Apache
 - Apache Tomcat
@@ -30,47 +30,46 @@ You can create a SSL/TLS certificate by using either the :
 
 When a certificate is close to expiration, you should delete the certificate and create a new one. Then, install the renewed certificate in your web server.
 
+# Create a SSL/TLS Certificate using HTTP Challenge
 
-# Create a SSL/TLS Certificate using HTTP
-
-The RCL SSL Portal uses the HTTP-01 challenge type to issue certificates for : 
+The RCL SSL Portal uses the HTTP challenge type to create certificates for : 
 
 - primary domains (e.g. contoso.net)
 - subdomains (e.g. store.contoso.net, www.contoso.net, etc.)
 
-To validate your domain with the HTTP challenge, you will be required to place a file in the root of your website and ensure that this file can be accessed publicly on the web.
+To validate your domain with the HTTP challenge, you will be required to place a file in the root of your website and ensure that this file can be accessed publicly in a web browser.
 
-**Wildcard subdomains (e.g. \*.contoso.net) are NOT supported with the HTTP-01 challenge type.**
+**Wildcard subdomains (e.g. \*.contoso.net) are NOT supported with the HTTP challenge type.**
 
-## Create a SSL/TLS Certificate
+## Create a SSL/TLS Certificate Order
 
-- In the ‘Certificates’ module of the portal, click on the **Create New SSL/TLS Certificate** link
+- In the `Certificates` module of the portal, click on the **Create New SSL/TLS Certificate** link
 
 ![image](../images/portal/create-new.PNG)
 
-- Select the **Stand Alone Certificate** option
+- Select the `Stand Alone Certificate` option
 
 ![image](../images/portal/stand-alone-select.PNG)
 
 - Add the data to create the certificate. The image below illustrates data for a sample site.
 
-    - The **Host Name** is the primary domain (eg: contoso.com) or subdomain (eg: www.contoso.com) that your are requesting the SSL/TLS certificate for.
+    - The `Host Name` is the primary domain (eg: contoso.com) or subdomain (eg: www.contoso.com) that your are requesting the SSL/TLS certificate for.
 
-    - In this case, we are requesting a SSL/TLS certificate for the primary domain, ‘shopeneur.com’
+    - In this case, we are requesting a SSL/TLS certificate for the primary domain, `shopeneur.com`
 
-    - The root domain is the ‘apex’ domain. For instance, the root domain for the hostname: ‘shop.contoso.com’ is ‘contoso.com’. Similarly, the root domain for the hostname : ‘contoso.com’ is ‘contoso.com’ and '*.contoso.com' is 'contoso.com'.
+    - The root domain is the `apex` domain. For instance, the root domain for the hostname: ‘shop.contoso.com’ is ‘contoso.com’. Similarly, the root domain for the hostname : ‘contoso.com’ is ‘contoso.com’ and '*.contoso.com' is 'contoso.com'.
 
 ![image](../images/portal/stand-alone-create.PNG)
 
 - **The website must exist at the domain you entered, eg. in our example, the website can be accessed publicly on the web at 'http://shopeneur.com' in a web browser.**
 
-- Click the **Create** button when you are done
+- Click the `Create` button when you are done. It will take a few minutes to create the certificate order.
 
 ### Completing the HTTP Challenge
 
 - In your hosted website, you will need to create a folder named: **.well-known/acme-challenge** (note the dot at the start) in the root of your website.
 
-- Add a extension-less file with the file name identified in the HTTP Validation page (``tokenName``). To this file, add the file content identified in the **HTTP Validation Page** (``tokenValue``).
+- Add a extension-less file with the file name identified in the `HTTP Validation Page` (``tokenName``). To this file, add the file content identified in the `HTTP Validation Page` (``tokenValue``).
 
 **Note:** - In Windows, you must remove the extension on the validation file. It should not contain a .txt or other file name extension.
 
@@ -92,7 +91,7 @@ To validate your domain with the HTTP challenge, you will be required to place a
 </configuration>
 ```
 
-- Ensure the website and ‘well known’ file can be accessed **publicly** on the web. On the **HTTP Validation Page**, click on the link to test your validation file 
+- Ensure the website and `well known` file can be accessed **publicly** on the web. On the `HTTP Validation Page`, click on the link to test your validation file .
 
 - For a successful test, you should see the validation value in the web browser.
 
@@ -102,7 +101,7 @@ To validate your domain with the HTTP challenge, you will be required to place a
 
 ### Certificate Creation
 
-- You will need to wait up to 10 mins to validate the site and create the certificate. When this is done, the SSL/TLS certificate will be displayed in the certificates list.
+- You will need to wait up to 5 mins to validate the site and create the certificate. When this is done, the SSL/TLS certificate will be displayed in the certificates list.
 
 ![image](../images/portal/certificate-ordered.PNG)
 
@@ -110,11 +109,11 @@ To validate your domain with the HTTP challenge, you will be required to place a
 
 ![image](../images/portal/certificate-list.PNG)
 
-- You can download the SSL/TLS certificate or the relevant certificates files for installation in your webserver is the **Certificate Details** page.
+- You can download the SSL/TLS certificate or the relevant certificates files for installation in your webserver is the `Certificate Details` page.
 
-# Create a SSL/TLS Certificate using DNS
+# Create a SSL/TLS Certificate using DNS Challenge
 
-The RCL SSL Portal uses the DNS-01 challenge type to issue certificates for :
+The RCL SSL Portal uses the DNS challenge type to create certificates for :
 
 - primary domains (e.g. contoso.net)
 - subdomains (e.g. store.contoso.net, www.contoso.net, etc.)
@@ -122,31 +121,31 @@ The RCL SSL Portal uses the DNS-01 challenge type to issue certificates for :
 
 To validate your domain with the DNS challenge, you will be required to add a DNS TXT Record to your domain settings with your domain provider.
 
-## Add a SSL/TLS Certificate
+## Create a SSL/TLS Certificate Order
 
-- In the ‘Certificates’ module of the RCL SSL Portal , click on the 'Create New SSL/TLS Certificate' link.
+- In the `Certificates` module of the RCL SSL Portal , click on the `Create New SSL/TLS Certificate` link.
 
 ![image](../images/portal/create-new.PNG)
 
-- Select the **Stand Alone Certificate** option
+- Select the `Stand Alone Certificate` option
 
 ![image](../images/portal/stand-alone-select.PNG)
 
 - Add the data to create the certificate. The image below illustrates sample data.
 
-- The ‘Host Name’ is the primary domain (eg. contoso.com), subdomain (eg. shop.contoso.com) or wildcard subdomain (eg. *.contoso.com) that your are requesting the SSL/TLS certificate for.
+- The `Host Name` is the primary domain (eg. contoso.com), subdomain (eg. shop.contoso.com) or wildcard subdomain (eg. *.contoso.com) that your are requesting the SSL/TLS certificate for.
 
-- In this case, we are requesting a SSL/TLS certificate for the custom primary domain, ‘shopeneur.com’.
+- In this case, we are requesting a SSL/TLS certificate for the custom primary domain, `shopeneur.com`.
 
-- The root domain is the ‘apex’ domain. For instance, the root domain for the hostname: ‘shop.contoso.com’ is ‘contoso.com’. Similarly, the root domain for the hostname : ‘contoso.com’ is ‘contoso.com’.
+- The root domain is the ‘apex’ domain. For instance, the root domain for the hostname: ‘shop.contoso.com’ is ‘contoso.com’. Similarly, the root domain for the hostname : ‘contoso.com’ is ‘contoso.com’ and ‘*.contoso.com’ is ‘contoso.com’.
 
 ![image](../images/portal/stand-alone-dns-create.PNG)
 
-- Click the 'Create' button when you are done
+- Click the `Create` button when you are done. It will take a few minutes to create the certificate order.
 
 ### Completing the DNS Challenge
 
-- In your management portal from your domain registrar, add a DNS TXT record (name/host) as defined in the ‘DNS Validation’ page (note the underscore '_' at the start) with the value as defined on the page
+- In your management portal from your domain registrar, add a DNS TXT record (`tokenName`) as defined in the `DNS Validation Page` (note the underscore '_' at the start) with the value (`tokenValue`) as defined on the page
 
 ![image](../images/portal/stand-alone-dns-validation.PNG)
 
@@ -156,17 +155,17 @@ To validate your domain with the DNS challenge, you will be required to add a DN
 
 ### Verifying the DNS TXT Record with Dig
 
-- You can test the DNS record in the [Dig site](https://toolbox.googleapps.com/apps/dig/). In the site, add the name identified in the DNS Validation page; and select the **TXT** record. The value for the record will be shown in the **TXT** section
+- You can test the DNS record in the [Dig site](https://toolbox.googleapps.com/apps/dig/). In the site, add the name identified in the `DNS Validation Page`; and select the **TXT** record. The value for the record will be shown in the **TXT** section
 
 ![image](../images/portal/dig.PNG)
 
 - If you see the correct DNS TXT record and value, the test is successful
 
-- If the test is successful, click the 'Validate' button. 
+- If the test is successful, click the `Validate` button. 
 
 ### Certificate Creation
 
-- You will need to wait up to 10 mins to validate the site and create the certificate. When this is done, the SSL/TLS certificate will be displayed in the certificates list.
+- You will need to wait up to 5 mins to validate the site and create the certificate. When this is done, the SSL/TLS certificate will be displayed in the certificates list.
 
 ![image](../images/portal/certificate-ordered.PNG)
 

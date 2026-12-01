@@ -6,15 +6,15 @@ nav_order: 1
 ---
 
 # Introduction
-**V8.0**
+**V10.0**
 
 The RCL SSL Client for *Let's Encrypt*<sup>TM</sup> allows you to create free SSL/TLS certificates for your web sites / applications using the popular *Let's Encrypt*<sup>TM</sup> V2 API.
 
 ![image](./images/portal/rcl_ssl_200.png)
 
-Use the RCL SSL Portal to  create and renew single or multiple-domain SSL/TLS certificates for your web sites / applications. The following domains are supported
+Use the RCL SSL Portal to  create and renew single or multiple-domain SSL/TLS certificates. The following domains are supported
 
-- Naked apex domains (e.g. contoso.com)
+- Apex domains (e.g. contoso.com)
 - Sub-domains (e.g. store.contoso.com, www.contoso.com)
 - Wild card domains (e.g. *.contoso.com) 
 - Subject Alternative Name (SAN) mutli-domains (multiple domains in a single certificate) 
@@ -23,7 +23,7 @@ Use the RCL SSL Portal to  create and renew single or multiple-domain SSL/TLS ce
 
 # RCL SSL Portal
 
-The [RCL SSL Portal](../portal/portal) is the **primary application**. It is a SaaS application that you can [subscribe](./subscription/subscription.md) for in Microsoft Azure Marketplace.
+The [RCL SSL Portal](../portal/portal) is the **primary application**. It is a SaaS application that you can [subscribe](./subscription/subscription.md) for in [Microsoft Azure Marketplace](https://marketplace.microsoft.com/en-us/product/rayconsulting.002?tab=overview).
 
 ![image](./images/portal/portal.PNG)
 
@@ -40,7 +40,7 @@ The [RCL SSL AutoRenew](/autorenew/autorenew) function is an Azure Function app 
 
 # RCL SSL API
 
-The [RCL SSL API](./api/api.md) is used to programmatically create and renew certificates created in the **RCL SSL Portal**. 
+The [RCL SSL API](./api/api.md) is used to programmatically create and renew certificates created in the [RCL Portal](../portal/portal.md). 
 
 # RCL SSL SDK
 
