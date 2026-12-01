@@ -175,9 +175,9 @@ To validate your domain with the DNS challenge, you will be required to add a DN
 
 - You can download the SSL/TLS certificate or the relevant certificates files for installation in your webserver is the **Certificate Details** page.
 
-# Accessing the TLS/SSL Certificate
+# Accessing the SSL/TLS Certificate
 
-- To access the certificate, click the **Details** button in the **Manage** menu in the certificates list page.
+- To access the certificate, click the `Details` button in the `Manage` menu in the certificates list page.
 
 ![image](../images/portal/certificate-details.png)
 
@@ -187,10 +187,10 @@ To validate your domain with the DNS challenge, you will be required to add a DN
 
 - You can also download the Certificate files required for installation in specific web servers (Apache, Apache Tomcat, NGINX, etc). The files include :
 
-- Certificate Private Key (.key)
-- Primary Certificate (.crt)
-- Intermediate Certificate (CA Bundle) (.crt)
-- Full Chain Certificate (.crt)
+    - Certificate Private Key (.key)
+    - Primary Certificate (.crt)
+    - Intermediate Certificate (CA Bundle) (.crt)
+    - Full Chain Certificate (.crt)
 
 ![image](../images/portal/certificate-download-webserver.PNG)
 
@@ -214,7 +214,7 @@ SSL/TLS certificates will expire in 90 days. You can manually renew a certificat
 
 # Rate Limits
 
-**There is a rate limit of 50 SSL/TLS certificates per subscription.**
+**There is a rate limit of 50 SSL/TLS certificates per RCL SSL subscription.**
 
 In addition, Let's Encrypt has instituted rate limits to ensure fair usage by as many people as possible. To find out more about these rate limits please refer to the following link :
 
