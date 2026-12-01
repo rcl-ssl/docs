@@ -6,7 +6,7 @@ nav_order: 4
 ---
 
 # Creating SSL/TLS Certificates with Azure DNS
-**V8.0**
+**V10.0**
 
 In this section, you will learn how to create a SSL/TLS certificate in the RCL SSL Portal using an  [Azure DNS Zone](https://docs.microsoft.com/en-us/azure/dns/dns-zones-records).
 
@@ -14,7 +14,7 @@ In this section, you will learn how to create a SSL/TLS certificate in the RCL S
 ## Organization Accounts
 
 {: .warning }
-Personal and Microsoft Accounts are not supported for Azure DNS. Only Microsoft Entra ID (formerly AAD) organizational accounts (also known as ‘Work or School Accounts’) are supported.
+Personal and Microsoft Accounts are not supported for Azure DNS. Only Microsoft Entra ID organizational accounts (also known as `Work or School Accounts`) are supported.
 
 If you try to create a certificate with Azure DNS with a MSA account you will get the following error.
 
@@ -47,9 +47,9 @@ To set up access control for your organization account, follow the instructions 
 
 - [Set Access Control for the organization user](../authorization/access-control-user)
 
-# Create a SSL/TLS Certificate using DNS-01
+# Create a SSL/TLS Certificate using DNS
 
-RCL SSL uses the DNS-01 challenge type to issue certificates for :
+RCL SSL uses the DNS challenge type to create certificates for :
 
 primary domains (e.g. contoso.net)
 subdomains (e.g. store.contoso.net, www.contoso.net) and
@@ -67,11 +67,11 @@ Follow the instructions in the link below to set up your Azure DNS Zone and dele
 
 # Create SSL/TLS Certificate
 
-- In the ‘Certificates’ module of the portal, click on the **Create New SSL/TLS Certificate** link
+- In the `Certificates` module of the portal, click on the `Create New SSL/TLS Certificate` link
 
 ![image](../images/portal/create-new.PNG)
 
-- Select the ‘Azure DNS’ option.
+- Select the `Azure DNS` option.
 
 ![image](../images/portal/azure-dns-select.PNG)
 
@@ -79,15 +79,15 @@ Follow the instructions in the link below to set up your Azure DNS Zone and dele
 
 ![image](../images/portal/azure-dns-create.PNG)
 
-- The ‘Host Name’ is the primary domain (eg. contoso.com), subdomain (eg. blog.contoso.com, shop.contoso.com, www.contoso.com, etc.) or wildcard subdomain (eg. *.contoso.com) that your are requesting the SSL/TLS certificate for.
+- The `Host Name` is the primary domain (eg. contoso.com), subdomain (eg. blog.contoso.com, shop.contoso.com, www.contoso.com, etc.) or wildcard subdomain (eg. *.contoso.com) that your are requesting the SSL/TLS certificate for.
 
-- In the case below, we are requesting a SSL/TLS certificate for the custom primary domain, ‘shopeneur.com’.
+- In the case below, we are requesting a SSL/TLS certificate for the custom primary domain, `shopeneur.com`.
 
 - The Host Name must be valid for the DNS Zone. For instance, ‘shopeneur.com’, ‘store.shopeneur.com’, ‘*.shopeneur.com’, ‘www.shopeneur.com’ is valid for the DNS Zone ‘shopeneur.com’
 
-- Click the **Create Button** when you are done
+- Click the `Create Button` when you are done
 
-- You will need to wait up to 10 mins to validate the site and install the certificate. When this is done, the SSL/TLS certificate will be displayed in the certificates list.
+- You will need to wait up to 5 mins to validate the site and install the certificate. When this is done, the SSL/TLS certificate will be displayed in the certificates list.
 
 ![image](../images/portal/certificate-ordered.PNG)
 
@@ -97,7 +97,7 @@ Follow the instructions in the link below to set up your Azure DNS Zone and dele
 
 # Manually Installing TLS/SSL Certificates in Web Servers
 
-- To access the certificate, click the **Details** button in the **Manage** menu in the certificates list page.
+- To access the certificate, click the `Details` button in the `Manage` menu in the certificates list page.
 
 ![image](../images/portal/certificate-details.png)
 
@@ -140,7 +140,7 @@ Follow the instructions in the link to use the AutoRenew function :
 
 # Rate Limit
 
-**There is a rate limit of 50 SSL/TLS certificates per subscription.**
+**There is a rate limit of 50 SSL/TLS certificates per RCL SSL subscription.**
 
 In addition, Let's Encrypt has instituted rate limits to ensure fair usage by as many people as possible. To find out more about these rate limits please refer to the following link :
 

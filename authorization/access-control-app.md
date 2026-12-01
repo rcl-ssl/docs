@@ -44,7 +44,10 @@ You must repeat these steps for each Azure Subscription to access Azure Resource
 
 ## Access Control for Key Vault
 
-If SSL/TLS certificates are to be stored in **Azure Key Vault**, you will need to create a role assignment in IAM. **They Key Vault must be set up for RBAC and not for Access Policies**. 
+If SSL/TLS certificates are to be stored in **Azure Key Vault**, you will need to create a role assignment in IAM. 
+
+{: .warning }
+They Key Vault must be set up for `RBAC` and not for `Access Policies`. 
 
 {: .information }
 This step is not required, if SSL/TLS certificates are not being stored in Key Vault.
@@ -67,6 +70,6 @@ This step is not required, if SSL/TLS certificates are not being stored in Key V
 
 - Click the ``Review + assign`` button 
 
-- The newly added access policy will be displayed
+- The newly added role will be displayed
 
 ![image](../images/portal/certificate-keyvault-access-policy.png)

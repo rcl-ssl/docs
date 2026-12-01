@@ -6,6 +6,6 @@ nav_order: 3
 ---
 
 # Authorization
-**V8.0**
+**V10.0**
 
 In this section, you will learn how to obtain authorization to access resources for use in the RCL SSL applications.
