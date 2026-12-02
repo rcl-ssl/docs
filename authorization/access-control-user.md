@@ -70,7 +70,7 @@ If the organization account that you use to log in to the RCL SSL Portal is not 
 {: .information }
 You must do this for each Azure subscription that you want to use in the RCL SSL Portal.
 
-## Access Policies for Key Vault
+## Access Control for Key Vault
 
 If SSL/TLS certificates are to be stored in **Azure Key Vault**, you will need to create a role assignment in IAM for the organization user. 
 

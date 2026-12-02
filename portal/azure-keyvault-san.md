@@ -6,22 +6,22 @@ nav_order: 9
 ---
 
 # SAN Certificate - Azure Key Vault
-**V8.0**
+**V10.0**
 
-RCL SSL creates TLS/SSL certificates using an [Azure DNS Zone](https://docs.microsoft.com/en-us/azure/dns/dns-zones-records) and automatically saves them to [Azure Key Vault](https://docs.microsoft.com/en-us/azure/key-vault/general/basic-concepts).
+RCL SSL creates SSL/TLS certificates using an [Azure DNS Zone](https://docs.microsoft.com/en-us/azure/dns/dns-zones-records) and automatically saves them to [Azure Key Vault](https://docs.microsoft.com/en-us/azure/key-vault/general/basic-concepts).
 
-A Subject Alternative Name (SAN) TLS/SSL certificate will contain multiple domains in a single certificate. SAN certificates created with an **Azure DNS Zone** will contain the domain (e.g. contoso.com) and the wild card domain (e.g. *.contoso.com) in a single TLS/SSL certificate.
+A Subject Alternative Name (SAN) SSL/TLS certificate will contain multiple domains in a single certificate. SAN certificates created with an `Azure DNS Zone` will contain the domain (e.g. contoso.com) and the wild card domain (e.g. *.contoso.com) in a single TLS/SSL certificate.
 
-# Single Domains
+# Single Distinct Domains
 
-SAN certificates only allow a single domain. For instance, the two domains 'fabricam.com' and 'contoso.com' are not allowed in a SAN multi-domain certificate.
+SAN certificates only allow a single distinct domain. For instance, the two domains `fabricam.com` and `contoso.com` are not allowed in a SAN multi-domain certificate.
 
 # Access Control
 
 ## Organization Accounts
 
 {: .warning }
-Personal Microsoft Accounts (MSA) are not supported for Azure resources in a subscription. Only Microsoft Entra ID (formerly AAD) organizational accounts (also known as ‘Work or School Accounts’) are supported.
+Personal Microsoft Accounts (MSA) are not supported for Azure resources in a subscription. Only Microsoft Entra ID organizational accounts (also known as `Work or School Accounts`) are supported.
 
 If you try to manage an Azure DNS / Key Vault with a MSA account you will get the following error.
 
@@ -32,15 +32,17 @@ If you signed up for the RCL SSL Portal with a personal Microsoft account (MSA),
 - [Sign-In Accounts for RCL SSL Portal](../authorization/sign-in-accounts)
 
 {: .warning }
-When signing in with a Work or School account, Multi Factor Authentication (MFA) must be used. If MFA is not used, you will get a MFA error when you try to create a certificate.
+When signing in with a `Work or School Account`, **Multi Factor Authentication (MFA)** must be used. If MFA is not used, you will get a MFA error when you try to create a certificate.
 
 ## Set Access Control
 
-To create certificates for Azure DNS / Key Vault, the Azure organizational account that you use to login to RCL SSL Portal must either be :
+To create certificates for Azure DNS / Key Vault, the Azure organizational account that you use to login to RCL SSL Portal must :
 
-- Have a role of ‘Owner’ or ‘Contributor’ to the subscription containing the Azure DNS Zone(s) / Key Vault(s)
+- Have a role of `Owner` or `Contributor` to the subscription containing the Azure DNS Zone(s) / Key Vault(s)
 
-If either of these requirements are not met, the ‘Subscriptions’, 'Key Vault' and ‘DNS Zone’ lists will be empty when you try to create a certificate.
+- Have a role of `Key Vault Administrator` in Azure Key Vault(s).
+
+If these requirements are not met, the `Subscriptions` and `DNS Zone` and `Key Vault` lists will be empty when you try to create a certificate.
 
 ![image](../images/portal/access-control-subscriptions_dns_empty.png)
 
@@ -52,9 +54,9 @@ To set up access control for your organization account, follow the instructions 
 
 - [Set Access Control for the organization user](../authorization/access-control-user)
 
-# Create a SSL/TLS Certificate using DNS-01
+# Create a SSL/TLS Certificate using DNS
 
-RCL SSL uses the DNS-01 challenge type to issue certificates for :
+RCL SSL uses the DNS challenge type to create certificates for :
 
 - primary domains (e.g. contoso.net)
 - subdomains (e.g. store.contoso.net)
@@ -78,66 +80,44 @@ If you do not have an Azure Key Vault, follow the steps in this link to create o
 
 - [Create an Azure Key Vault](https://docs.microsoft.com/en-us/azure/key-vault/general/quick-create-portal)
 
-# Set Access Policy for Key Vault
+Ensure the Key Vault uses `RBAC` and not Access Policies.
+
+## Set IAM Role
 
 {: .warning }
-If you do not set the access policy for Key Vault, you will experience 'Access Denied' or 'Forbidden' errors when you try to create a certificate.
+If you do not set the the IAM role of `Key Vault Administrator` to the organization account you log in to the RCL SSL Portal, you will experience 'Access Denied' or 'Forbidden' errors when you try to create a certificate.
 
 ![image](../images/portal/key-vault-access-error.png)
 
-This access policy is required to import the SSL/TLS certificate in a Key Vault in your Azure account. If you have not yet created an access policy for your certificates, then follow these steps.
+To set the the IAM role, follow instructions in this link:
 
-- In your Azure Key Vault, click on the ‘Access policies’ link. Then click on ‘Create’.
-
-![image](../images/portal/certificate-keyvault-access-policy-add.png)
-
-- Select all the permissions for the ‘Certificate Management Operations’ (select all). Ensure you include the **purge** permission.
-
-- Select all the permissions for the ‘Secret Management Operations’ (select all). Ensure you include the **purge** permission.
-
-![image](../images/portal/certificate-keyvault-access-policy-add2.png)
-
-- Click the 'Next' button when you are done
-
-- Select a service principal : search for the Azure Active Directory organizational user account that you use to login to the RCL SSL portal
-
-![image](../images/portal/certificate-keyvault-access-policy-sp.png)
-
-- Click the ‘Next’ button
-
-- Click the ‘Create’ button when you are done
-
-![image](../images/portal/certificate-keyvault-access-policy-sp2.png)
-
-- The new access policy will be added
-
-![image](../images/portal/certificate-keyvault-permission.png)
+[Set Access Control for Key Vault](../authorization/access-control-user.md#access-control-for-key-vault)
 
 # Create the SSL/TLS Certificate
 
-- In the ‘Certificates’ module of the portal, click on the **Create New SSL/TLS Certificate** link
+- In the `Certificates` module of the portal, click on the `Create New SSL/TLS Certificate` link
 
 ![image](../images/portal/create-new.PNG)
 
-- Select the ‘Azure Key Vault SAN’ option.
+- Select the `Azure Key Vault SAN` option.
 
 ![image](../images/portal/azure-keyvault-san-select.PNG)
 
 - Add the data to create the certificate. The image below illustrates sample data.
 
-- The Hostname is the single Domain (eg: 'contoso.com') you are requesting the certificate for. Only a single domain is allowed. The additional wildcard domain (eg: *.contoso.com) will be automatically added to the certificate.
+- The `Hostname` is the single Domain (eg: 'contoso.com') you are requesting the certificate for. Only a single domain is allowed. The additional wildcard domain (eg: `*.contoso.com`) will be automatically added to the certificate.
 
-- In the case above, we are requesting a SAN SSL/TLS certificate for the domain, ‘shopeneur.com’. The wild card domain '*.shopeneur.com' will be automatically included in the certificate.
+- In the case above, we are requesting a SAN SSL/TLS certificate for the domain, `shopeneur.com`. The wild card domain `*.shopeneur.com` will be automatically included in the certificate.
 
 - Select the Key Vault name.
 
-- The Host Name must be valid for the DNS Zone. For instance, the domain ‘shopeneur.com’ is valid for the DNS Zone ‘shopeneur.com’
+- The Host Name must be valid for the DNS Zone. For instance, the domain `shopeneur.com` is valid for the DNS Zone `shopeneur.com`
 
 ![image](../images/portal/azure-keyvault-san-create.PNG)
 
-- Click the **Create Button** when you are done
+- Click the `Create Button` when you are done
 
-- You will need to wait up to 10 mins to validate the site and install the certificate. When this is done, the SSL/TLS certificate will be displayed in the certificates list.
+- You will need to wait up to 5 mins to validate the site and install the certificate. When this is done, the SSL/TLS certificate will be displayed in the certificates list.
 
 ![image](../images/portal/certificate-ordered.PNG)
 
@@ -151,7 +131,7 @@ This access policy is required to import the SSL/TLS certificate in a Key Vault 
 
 # Manually Renewing TLS/SSL Certificates
 
-SSL/TLS certificates will expire in 90 days. You can manually renew a certificate at any point before the expiry date. Click on the 'Renew' link in the 'Manage' menu in the certificates list to update a certificate.
+SSL/TLS certificates will expire in 90 days. You can manually renew a certificate at any point before the expiry date. Click on the `Renew` link in the `Manage` menu in the certificates list to renew a certificate.
 
 ![image](../images/portal/azure-dns-update.PNG)
 
@@ -177,7 +157,7 @@ You can use Azure Key Vault certificates with Azure Kubernetes Service.
 
 # Rate Limits
 
-**There is a rate limit of 50 SSL/TLS certificates per subscription.**
+**There is a rate limit of 50 SSL/TLS certificates per RCL SSL subscription.**
 
 In addition, Let's Encrypt has instituted rate limits to ensure fair usage by as many people as possible. To find out more about these rate limits please refer to the following link :
 
