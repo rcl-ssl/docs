@@ -125,6 +125,8 @@ If the HTTP validation should fail, the following recommendations may resolve th
 
 - In this case, we are requesting a SSL/TLS certificate for the primary domain, `shopeneur.com`, that points to the azure app service at `rcl-testapp`.
 
+- The root domain is the `apex` domain. For instance, the root domain for the hostname: ‘shop.contoso.com’ is ‘contoso.com’. Similarly, the root domain for the hostname : ‘contoso.com’ is ‘contoso.com’ and '*.contoso.com' is 'contoso.com'.
+
 ![image](../images/portal/certificate-appservice-http.png)
 
 - Click on the Create button when you are done.
