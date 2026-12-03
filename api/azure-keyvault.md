@@ -2,7 +2,7 @@
 title: Azure Key Vault
 description: API for creating a Certificate using an Azure DNS Zone and storing it in Azure Key Vault
 parent: API
-nav_order: 6
+nav_order: 7
 ---
 
 # Azure Key Vault + DNS Certificate

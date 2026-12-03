@@ -2,7 +2,7 @@
 title: Azure App Service
 description: API for creating a certificate for an Azure App Service
 parent: API
-nav_order: 7
+nav_order: 8
 ---
 
 # Azure App Service Certificate

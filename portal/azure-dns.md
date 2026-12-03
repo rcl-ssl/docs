@@ -142,6 +142,9 @@ Follow the instructions in the link to use the AutoRenew function :
 
 **There is a rate limit of 50 SSL/TLS certificates per RCL SSL subscription.**
 
+{: .warning }
+Frequent creation and deletion of certificates, especially, much before the expiry date is an abuse of the service and your account will be suspended.
+
 In addition, Let's Encrypt has instituted rate limits to ensure fair usage by as many people as possible. To find out more about these rate limits please refer to the following link :
 
 - [Let's Encrypt Rate Limits](https://letsencrypt.org/docs/rate-limits/)

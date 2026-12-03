@@ -2,7 +2,7 @@
 title: Delete Certificate
 description: API for deleting a certificate
 parent: API
-nav_order: 7
+nav_order: 8
 ---
 
 # Delete a Certificate
