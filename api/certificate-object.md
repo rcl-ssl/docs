@@ -6,7 +6,7 @@ nav_order: 11
 ---
 
 # Certificate Object
-**V8.0**
+**V10.0**
 
 The certificate object is used to make requests to the RCL SSL API.
 

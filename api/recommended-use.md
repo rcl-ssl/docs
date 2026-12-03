@@ -35,11 +35,11 @@ It its recommended to use the [RCL SSL Auto Renew Function](../autorenew/autoren
 
 - Once you get the certificates to renew from the API above, you can schedule each certificate for renewal
 
-- Only the certificate created with the following options can be automatically renewed :
+- Use the following APIs to renew certificates created with these options :
 
-- [Azure Key Vault + DNS](../portal/azure-keyvault.md) (including [SAN](../portal/azure-keyvault-san.md))
-- [Azure DNS](../portal/azure-dns.md) (including [SAN](../portal/azure-dns-san.md))
-- [Azure App Services](../portal/azure-appservice.md) (including [SAN](../portal/azure-appservice-san.md)) 
+    - [Azure DNS](./azure-dns.md#renew-a-certificate-about-to-expire-or-has-expired)
+    - [Azure DNS + Key Vault](./azure-keyvault.md#renew-a-certificate-about-to-expire-or-has-expired)
+    - [Azure App Service](./azure-appservice.md#renew-a-certificate-about-to-expire)
 
 - Attempting to renew a certificate that is not about to expire will be flagged as an `Abuse of the API`
 
