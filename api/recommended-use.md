@@ -29,6 +29,8 @@ It its recommended to use the [RCL SSL Auto Renew Function](../autorenew/autoren
 
 - On a weekly basis, you can make a request to [Get Certificates To Renew](../api/get-certificate-torenew.md)
 
+- Alternatively, you can [Get Specific Certificates](../api/get-certificate.md) check its expiry date and determine if it is about to expire
+
 - Calling this API more than once a week will be flagged as an `Abuse of the API`
 
 ## Schedule certificates for renewal
@@ -45,7 +47,7 @@ It its recommended to use the [RCL SSL Auto Renew Function](../autorenew/autoren
 
 ## Ensure certificates has been renewed
 
-- You will need to wait for some time after a certificate has been scheduled for renewal, then use the [Get Certificate](get-certificate.md) to verify that is has been renewed
+- You will need to wait for some time after a certificate has been scheduled for renewal, then use the [Get Certificate](./get-certificate.md) to verify that is has been renewed
 
 ## API Fair Use
 
